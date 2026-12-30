@@ -1,0 +1,11 @@
+node_modules/
+__pycache__/
+renders/
+source/*.dat
+source/music-*.wav
+court-server.zip
+
+.claude/
+promo/
+.env
+.env.*

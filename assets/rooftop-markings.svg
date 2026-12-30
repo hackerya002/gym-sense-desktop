@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" font-family="Arial,sans-serif" font-weight="900">
+  <defs>
+    <pattern id="hazard" width="128" height="160" patternUnits="userSpaceOnUse">
+      <path fill="#171712" d="M0 0H128V160H0z"/>
+      <path fill="#ffd01b" d="M-64 0H0L128 160H64zM64 0H128L256 160H192z"/>
+    </pattern>
+    <pattern id="code" width="39" height="40" patternUnits="userSpaceOnUse">
+      <path fill="#191714" d="M0 0h9v40H0zM11 0h3v40h-3zM21 0h5v40h-5zM30 0h2v40h-2z"/>
+    </pattern>
+    <g id="print" fill="#fff">
+      <path d="M12 50q10-5 17 2l6-2 5 1 3 10-6 8-2 12-8-5-9-1-6-9zM13 69q3 12 13 15l1-7zM34 82l-6-3 2 6zM10 52Q-7 40 2 60l9 7z"/>
+      <path d="M9 27q-1-7 4-5l2 9-5 1zM11 34l5-2 2 7-1 8-4 1zM18 20q0-9 6-6v9l-5 1zM19 26l6-1 1 7-6 1zM21 35l5-1 1 11-5 2zM32 16q4-8 6 1l-3 7-4-1zM31 25l4 1-1 9-4-1zM30 36l4 1v8l-5 2zM44 23q8-6 5 3l-4 5-4-3zM41 31l4 1-5 13-4 4 1-10z"/>
+    </g>
+  </defs>
+  <path fill="url(#hazard)" d="M0 0H1024V160H0z"/>
+  <g transform="translate(10 170)">
+    <path fill="#14181b" stroke="#c6b59a" stroke-width="6" d="M4 4H486V200H4z"/>
+    <path fill="#ffcb18" d="M12 12H478V82H12z"/>
+    <path fill="#191814" d="M29 72L58 18 87 72z"/>
+    <text x="51" y="65" font-size="40" fill="#ffcf25">!</text>
+    <text x="106" y="64" font-size="47" textLength="354" lengthAdjust="spacingAndGlyphs">HIGH PRESSURE</text>
+    <text x="22" y="166" font-size="86" fill="#dad8bc">HYD-04</text>
+    <path fill="#d5cbb4" d="M367 104h96v76h-96z"/>
+    <path fill="url(#code)" d="M376 110h78v40h-78z"/>
+    <text x="375" y="171" font-size="16">83-1067</text>
+  </g>
+  <g transform="translate(523 174)" fill="#f5c21e">
+    <path d="M0 4H118L55 65h49L188 4h50l-98 105H73L9 169v-54L59 70H0z"/>
+    <text x="200" y="147" font-size="185" font-style="italic" letter-spacing="-8">04</text>
+    <text x="68" y="195" font-size="32" letter-spacing="9" fill="#e3dec4">VECTOR / LIFT</text>
+    <path d="M75 89h373v6H75zM66 44h395v8H66z" fill="#151715"/>
+  </g>
+  <g transform="translate(17 413) rotate(-9 220 120)" fill="none" stroke-linejoin="bevel" stroke-linecap="square">
+    <path stroke="#da4023" stroke-width="17" d="M61 119Q291 1 394 112Q457 226 115 188L315 221"/>
+    <path stroke="#dbd8c2" stroke-width="12" d="M14 112L125 62L61 172L182 70L125 207M169 154L263 49L219 170L289 131M169 108L257 112M289 47L311 171L410 58L332 92M343 123L423 169M30 221Q234 169 417 218L317 225M33 62L57 32M72 47L88 29"/>
+    <path stroke="#e8e0bc" stroke-width="5" d="M105 160L98 233M363 138L355 216M417 178L405 188M424 62q31-4 8 20l-14 12 31-1"/>
+  </g>
+  <g transform="translate(532 401)">
+    <g transform="rotate(-15 98 96)">
+      <path fill="#c4c7ae" d="M8 47l24 7L64 43l166 5-7 78-41 25H14z"/>
+      <path stroke="#17212b" fill="none" stroke-width="4" d="M17 58h202v68l-40 16H17z"/>
+      <text x="31" y="113" font-size="55" fill="#201d15">DRIFT</text>
+      <text x="40" y="134" font-size="13" letter-spacing="3">LIMITED EDITION</text>
+    </g>
+    <g transform="rotate(11 314 135)">
+      <path fill="#d04a2d" d="M260 25h175l-8 94-47 16-23-25-10 11-53-3-34-18z"/>
+      <path fill="#ffc841" d="M271 38h48l36 60h-46zM337 38h81l-14 23h-26l29 42h-31z"/>
+      <path fill="#bfbca8" d="M277 113l24-27 45 35 15-7 18 23-55 11z"/>
+    </g>
+    <path fill="#ffc330" d="M166 126l127 28-32 119-38-23-94-12z"/>
+    <path fill="#231e1b" d="M166 207l62-63 37 73z"/>
+    <path fill="#ffce39" d="M234 159l-34 24 18 6-11 19 34-29-18-2z"/>
+    <path fill="#dddacc" d="M35 201l69-8-17 27-53 6zM364 209l62-17-27 46-48 20z"/>
+  </g>
+  <g opacity=".78">
+    <use href="#print" transform="translate(771 830) rotate(-13) scale(1.15 .85)"/>
+    <use href="#print" transform="translate(875 863) rotate(24) scale(-.76 .61)"/>
+  </g>
+  <g fill="none" stroke="#fff" stroke-width="1.4" opacity=".66">
+    <path d="M383 796q79-23 127-22M622 870l84-52m-61 48 38-28M153 893l93 43m-79-39 42 25M798 761l-5 50m6-31-4 36"/>
+    <path d="M469 883a57 32 0 1 1 66 29M365 891a42 26 0 0 0 26 43M574 805q52 45 4 68" stroke-dasharray="31 8 6 4 1 6"/>
+  </g>
+</svg>

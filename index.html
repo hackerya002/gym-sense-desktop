@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>再投一个就走 · 2006</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./combo.css?v=57">
+  <link rel="preload" href="./assets/quick/court.glb?v=36" as="fetch" crossorigin>
+  <link rel="preload" href="./assets/quick/sky.hdr?v=20" as="fetch" crossorigin>
+  <link rel="preload" href="./assets/quick/indirect.webp?v=20" as="image" crossorigin>
+  <link rel="preload" href="./assets/quick/sky-only.webp?v=20" as="image" crossorigin>
+  <link rel="preload" href="./assets/court.mp3?v=36" as="fetch" crossorigin>
+  <script>
+    const mode = new URLSearchParams(location.search.toLowerCase()).get('m');
+    const phone = mode === null ? matchMedia('(pointer:coarse)').matches ||
+      navigator.userAgentData?.mobile || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) : mode !== '0';
+    document.documentElement.classList.toggle('mobile',!!phone);
+  </script>
+  <style>
+    @font-face { font-family:Modeng; src:url('./assets/ShanghaiModeng.otf') format('opentype'); font-display:swap }
+    :root { --ui-font:system-ui,"PingFang SC","Microsoft YaHei",sans-serif }
+    body { margin:0; background:#8198ac; overflow:hidden; font:15px var(--ui-font) }
+    canvas { display:block; cursor:grab; touch-action:none }
+    canvas:active { cursor:grabbing }
+    @property --run { syntax:'<number>'; inherits:true; initial-value:0 }
+    #loading { --run:var(--loaded,0); --roll: .36s; position:fixed; bottom:10%; left:50%; transform:translateX(-50%); width:min(78vw,400px); text-align:center; color:#fffaf0; font:500 16px system-ui,sans-serif; letter-spacing:1.5px; text-shadow:0 1px 4px #251807,0 0 12px #251807; pointer-events:none; transition:--run var(--roll) linear }
+    #track { position:relative; height:42px; margin-bottom:20px; border-radius:24px; background:linear-gradient(#fff3,transparent 48%,#19191930),url('./assets/loading-concrete.webp') center/cover,#89827b; box-shadow:inset 0 2px 2px #fff8,inset 0 -2px 4px #28262788,0 2px #484644,0 4px 8px #1118 }
+    #track svg { position:absolute; top:0; height:100%; width:100%; left:0 }
+    #roller { position:absolute; top:-7px; left:calc(-7px + (100% - 44px)*var(--run)); width:56px; height:56px; border-radius:50%; box-shadow:0 3px 4px #361500ac }
+    #roller img { display:block; width:100%; transform:rotate(calc(var(--run)*2turn)); filter:saturate(1.4) contrast(1.15) }
+    #loading.done { --roll:.12s; --run:1; opacity:0; transition:--run var(--roll) linear,opacity var(--roll) ease-out }
+    #loading.done #roller { transform:scale(.25); transition:transform var(--roll) ease-in }
+    #loading:not(.done) ~ #shoot { visibility:hidden }
+    @media (prefers-reduced-motion:reduce) { #loading, #loading.done, #loading.done #roller { transition:none } #roller img { transform:none } }
+    #shoot { position:fixed; bottom:5%; left:50%; transform:translateX(-50%); min-width:144px; border:1px solid #fff3; background:#1917149c }
+    button { display:flex; align-items:center; gap:7px; border:none; border-radius:7px; padding:8px 12px; color:white; background:transparent; font:inherit; white-space:nowrap; touch-action:none; user-select:none; justify-content:center }
+    header { position:fixed; right:clamp(8px,2vw,28px); top:clamp(8px,2vw,24px); display:flex; align-items:center; padding:3px; background:#16202bb8; border:1px solid #fff4; border-radius:10px; color:white; font-size:14px;  }
+    header .saved-name { max-width:min(26vw,12rem); overflow:hidden; text-overflow:ellipsis }
+    #panel { position:fixed; left:clamp(8px,2vw,28px); top:clamp(8px,2vw,24px); width:clamp(120px,33vw,204px); padding:6px; text-align:center; background:#101113; border:2px solid #d8d6ce; box-shadow:0 0 0 3px #242426,0 4px 10px #0005; border-radius:9px; pointer-events:none }
+    #distance-bars { position:absolute; top:calc(100% + 12px); left:-2px; right:-2px; font:bold 13px/18px var(--ui-font); font-variant-numeric:tabular-nums }
+    .mobile #distance-bars { top:calc(100% + 9px); font-size:11px; line-height:16px }
+    .distance-bar { display:block; border-radius:1em; background:linear-gradient(to right,#fff var(--fill),#17233199 var(--fill)); box-shadow:0 1px 4px #0004; color:white; -webkit-text-stroke:3px #172331; paint-order:stroke fill }
+    #best-combo { margin-top:4px; background:linear-gradient(to right,#caff3d var(--fill),#17233199 var(--fill)) }
+    #best-combo b { font:normal 1.12em/1 Modeng,var(--ui-font) }
+    #recent-distances .distance-bar { background:linear-gradient(to right,#b8efa9 var(--fill),transparent var(--fill)); box-shadow:none; margin-top:4px; animation:fade-shot-distance 5s both }
+    @keyframes fade-shot-distance { 60% { opacity:1 } to { opacity:0 } }
+    @media (prefers-reduced-motion:reduce) { #recent-distances .distance-bar { animation-timing-function:step-end } }
+    #points { width:100%; border-bottom:1px solid #dad7ca }
+    #score { display:flex; flex-direction:column; gap:2px; padding:5px 6px 1px; font-size:clamp(11px,1.7vw,13.5px); font-weight:bold; color:#ffe7c7; font-variant-numeric:tabular-nums; line-height:1.25 }
+    #score .score-row { display:flex; justify-content:space-between; align-items:baseline; gap:6px; white-space:nowrap }
+    #score .score-pt { color:#d8be98; font-weight:600 }
+    @media (max-width:420px) { header button { padding:8px 5px } #share svg { display:none } }
+    @media(max-width:510px) { header { display:grid; grid-template-columns:auto auto } }
+    :root:not(.mobile) .rooftop header { max-width:42vw; justify-content:flex-end; flex-wrap:wrap }
+    :root:not(.mobile) .rooftop header .saved-name { max-width:min(16vw,12rem) }
+    @media (max-width:900px) {
+      :root:not(.mobile) .rooftop #panel { width:23vw }
+      :root:not(.mobile) .rooftop header button { font-size:13px; padding:7px }
+    }
+    dialog { width:min(500px,78vw,calc((100dvh - 145px)*.82)); min-width:240px; padding:16px; border:0; color:#171714; background:#f4f2e9 }
+    dialog::backdrop { background:#090c10a8 }
+    #poster[hidden] { display:none }
+    #poster { width:100%; height:auto; cursor:default; touch-action:auto }
+    dialog section { display:flex; align-items:center; gap:10px; margin-top:12px }
+    dialog button:enabled:hover { background:#17171414 }
+    dialog button { border-radius:0; color:inherit; padding:6px }
+    dialog section button { flex:1; border:1px solid; padding:12px; justify-content:space-between }
+    #send { background:#caff3d; flex:1.25 }
+    #send:hover { background:#b8eb32 }
+    #manual { width:98%; height:5em; font:inherit }
+    #notice:not(:empty) { margin-top:6px }
+    #skin { color:#b7eaff }
+    #skin:not([data-locked]) svg { display:none }
+    #clear { color:#f1f2f3 }
+    #clear:disabled { opacity:.5 }
+    #share { background:#ffffff24 }
+    #roof-unlock { position:fixed; inset:0; z-index:10; display:grid; place-items:center; pointer-events:none; background:radial-gradient(ellipse,#102344bb,transparent 72%); color:#fff; text-align:center }
+    #roof-unlock[hidden] { display:none }
+    #roof-unlock section { width:min(360px,78vw); padding:26px 18px; border:2px solid #a4f6ff; border-radius:18px; background:linear-gradient(145deg,#102840f5,#111326f5); box-shadow:0 0 70px #65dcff88,inset 0 0 35px #65dcff22; pointer-events:auto; animation:roof-reveal .8s cubic-bezier(.16,1,.3,1) both }
+    #roof-unlock p { margin:0; color:#caff3d; letter-spacing:4px; font-weight:bold }
+    #roof-unlock h2 { margin:12px 0; font-size:clamp(32px,8vw,48px); text-shadow:0 0 24px #74eaff }
+    #roof-unlock small { display:block; margin-bottom:22px; color:#c7eaff; font-size:15px }
+    #roof-enter { width:100%; min-height:46px; background:#caff3d; color:#141611; font-weight:bold }
+    #roof-enter:disabled { opacity:.6 }
+    #roof-later { margin:10px auto 0; min-height:44px }
+    @keyframes roof-reveal { from { opacity:0; transform:scale(.55) translateY(40px) } 55% { opacity:1; transform:scale(1.05) } to { opacity:1; transform:scale(1) } }
+    @media (prefers-reduced-motion:reduce) { #roof-unlock section { animation:none } }
+    #panel-actions { position:absolute; left:calc(100% + 8px); top:0; display:flex; flex-direction:column; gap:4px; padding:3px; background:#16202bb8; border:1px solid #fff4; border-radius:10px; pointer-events:auto }
+    #panel #panel-actions button { display:flex; box-sizing:border-box; width:44px; min-height:40px; padding:8px 4px; font-size:12px }
+    #panel-actions #share svg { display:none }
+    body.changing-court > :is(header,output,#shoot,#pad,#lesson,#lookHint) { visibility:hidden }
+    body.hero header, body.hero output, body.hero #pad, body.hero #shoot, header[hidden] { display:none }
+    #shoot.outside-arc { border-color:#a2ffd1; box-shadow:0 0 12px #58ffa99c,inset 0 0 8px #58ffa938 }
+    button:enabled { cursor:pointer }
+    button:enabled:hover { background:#191714bb }
+    button:focus-visible { outline:2px solid white; outline-offset:3px }
+    kbd { font:500 13px var(--ui-font); padding:0 5px; border:1px solid #fffb; border-radius:4px }
+    button[hidden] { display:none }
+    output { position:fixed; left:50%; bottom:14%; transform:translateX(-50%); color:white; text-shadow:0 1px 4px black; pointer-events:none }
+    #pad, #menu, #reset, #closeReport { display:none }
+    .mobile { --edge:max(16px,env(safe-area-inset-left),env(safe-area-inset-right)); --base:max(16px,env(safe-area-inset-bottom)); overscroll-behavior:none; -webkit-touch-callout:none; user-select:none }
+    .mobile body > canvas { width:100%; height:100dvh }
+    .mobile #panel { left:var(--edge); top:12px; width:clamp(95px,27dvh,135px); padding:4px; border-radius:6px; border-width:1px }
+    .mobile #score { font-size:11px; padding:3px 3px 0; gap:0 }
+    .mobile header { right:var(--edge); top:10px; padding:0; border-radius:22px; display:block; background:#15171999 }
+    .mobile header[hidden], .mobile header:not(.open) button:not(#menu), .mobile #loading:not(.done) ~ #pad { display:none }
+    .mobile #menu, .mobile #reset { display:flex }
+    #menu { margin-left:auto; width:44px; height:42px; border-radius:50% }
+    .mobile header.open { border-radius:12px; background:#13171aed; padding:0 5px 5px; max-height:90dvh; overflow:auto; z-index:2 }
+    .mobile header.open button:not(#menu) { width:100%; min-height:40px; padding:8px 22px; touch-action:pan-y }
+    .mobile #pad, .mobile #shoot { position:fixed; display:grid; place-items:center; touch-action:none; border-radius:50%; box-sizing:border-box; background:#161c244f; border:1px solid #ffffff8c; box-shadow:inset 0 1px 10px #0e172528,0 3px 8px #0002; -webkit-tap-highlight-color:transparent }
+    .mobile #pad { width:clamp(116px,34dvh,168px); aspect-ratio:1; left:calc(var(--edge) + 10px); bottom:calc(var(--base) + 6px) }
+    #pad:before { content:''; position:absolute; inset:10%; border:1px solid #fff4; border-radius:50% }
+    #pad span { width:43%; aspect-ratio:1; background:linear-gradient(#fffffff2,#f0ead6c7); border-radius:50%; box-shadow:inset 0 1px 2px #fff,0 3px 8px #0004; pointer-events:none }
+    #pad:not(.dragging) span { transition:transform .13s ease-out }
+    .mobile #shoot { left:auto; right:max(var(--edge),10vw); bottom:clamp(90px,26dvh,150px); min-width:0; width:clamp(84px,24dvh,112px); aspect-ratio:1; padding:0; transform:none }
+    #shoot svg { width:82%; filter:drop-shadow(0 3px 3px #23180d55); transition:transform .22s cubic-bezier(.18,1.65,.4,1); pointer-events:none }
+    .rooftop #shoot svg { background:center/contain no-repeat url('./assets/rooftop-ball.webp?v=46'); filter:drop-shadow(0 0 4px #51e4ff9c) }
+    .rooftop #shoot svg > * { display:none }
+    #shoot.charging svg { transition:none }
+    #lesson { pointer-events:none; color:white }
+    #direction { position:fixed; width:28px; height:34px; filter:drop-shadow(0 2px 3px #1119); transform:translate(-50%,-50%) rotate(var(--angle)) }
+    #guide { position:fixed; bottom:18%; left:50%; transform:translateX(-50%); background:#151719d9; padding:10px 16px 14px; border-radius:14px; font:500 15px system-ui; white-space:nowrap }
+    .mobile #guide { bottom:46% }
+    #strength { position:relative; margin:12px 0 0; height:8px; border-radius:6px; background:linear-gradient(to right,#fff4 30%,#71efa4 30% 37%,#fff4 37%) }
+    .mobile #strength { background:linear-gradient(to right,#fff4 36%,#71efa4 36% 45%,#fff4 45%) }
+    #strength i { position:absolute; top:-4px; left:0; width:4px; height:16px; border-radius:2px; background:white; box-shadow:0 1px 4px #1119 }
+    .mobile #lookHint { position:fixed; top:54%; left:50%; transform:translate(-50%,-50%); pointer-events:none; white-space:nowrap; padding:10px 16px; border-radius:24px; background:#151719bf; color:#fff; font-size:14px }
+    .mobile #lookHint:not([hidden]) ~ #shoot::after { content:"下拉投篮"; position:absolute; top:calc(100% + 8px); font-size:13px; letter-spacing:1px; text-shadow:0 1px 4px #111 }
+    .mobile #shoot:is(.charging,:disabled)::after { display:none }
+    .mobile #shoot.airborne { opacity:.68 }
+    .mobile #shoot:disabled:not(.airborne) { width:auto; aspect-ratio:auto; left:10%; right:10%; font-size:13px; opacity:1 }
+    .mobile output { bottom:9%; text-align:center; max-width:46vw; font-size:13px }
+    .mobile #closeReport { display:flex; position:absolute; top:9px; right:9px; background:#161616bb; color:white; width:36px; height:36px; border-radius:50% }
+    @media (orientation:landscape) {
+      .mobile dialog[open] { display:grid; grid-template-columns:max-content 145px; align-items:center; gap:10px; width:fit-content; padding:10px }
+      .mobile #poster { height:min(84dvh,68vw,570px); width:auto; grid-row:1/4 }
+      .mobile dialog section { display:grid; margin-top:38px }
+      .mobile #notice, .mobile #manual { grid-column:2; font-size:12px }
+    }
+    @media (orientation:portrait) {
+      .mobile #panel { top:max(14px,env(safe-area-inset-top)); width:clamp(95px,28vw,125px) }
+      .mobile header { top:max(12px,env(safe-area-inset-top)) }
+      .mobile #pad { left:var(--edge); bottom:calc(var(--base) + 5dvh); width:clamp(104px,32vw,148px) }
+      .mobile #shoot { right:max(var(--edge),15vw); bottom:clamp(116px,20dvh,184px); width:clamp(80px,24vw,112px) }
+      .mobile output { bottom:calc(var(--base) + 5dvh + clamp(116px,36vw,164px)); max-width:85vw }
+    }
+    #tuning { position:fixed; top:82px; right:clamp(8px,2vw,28px); width:min(258px,72vw); max-height:calc(100dvh - 115px); overflow:auto; background:#171b1ef2; color:#fff6e6; box-shadow:0 5px 24px #10151b33; padding:14px 16px; border-radius:12px; border:1px solid #fff3; font-size:14px }
+    #tuning:not([open]) { width:auto }
+    #tuning summary { cursor:pointer; font-weight:700 }
+    #tuning small { float:right; color:#e8ceaf; font-weight:400 }
+    #tuning section { display:flex; gap:6px; margin:15px 0 }
+    #tuning button { flex:1; background:#ffffff18; font-size:13px }
+    #tuning button[aria-pressed=true] { background:#ffd094; color:#201910 }
+    #tuning label { display:block; margin-top:12px }
+    #tuning b { float:right; font-variant-numeric:tabular-nums; color:#ffd094 }
+    #tuning input { width:100%; margin:6px 0; accent-color:#ffb963; touch-action:none }
+    #tuning footer { border-top:1px solid #fff3; margin-top:10px; padding-top:10px; font-size:12px; color:#dfded9; line-height:1.7 }
+    .mobile #tuning { top:10px; right:calc(var(--edge) + 54px); max-height:calc(100dvh - 56px) }
+  </style>
+  <script type="importmap">
+    {"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}
+  </script>
+  <link rel="modulepreload" href="./node_modules/three/build/three.module.js">
+  <link rel="modulepreload" href="./node_modules/three/build/three.core.js">
+</head>
+<body>
+  <img id="preview" src="./assets/start.jpg" fetchpriority="high" alt="" style="position:fixed;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none">
+  <canvas aria-label="篮球半场。WASD 移动，拖动或用方向键转头，按住 F 蓄力，松开投篮，R 复位，G 切换反弹光。"></canvas>
+  <div id="loading" role="progressbar" aria-label="球场加载中">
+    <div id="track" aria-hidden="true">
+      <svg viewBox="0 0 400 42" preserveAspectRatio="none" fill="none" stroke="#fffc" stroke-width="1.7">
+        <path d="M200 0V42M27 0V42M373 0V42M27 7H85V35H27M373 7H315V35H373"/>
+        <path d="M85 7a14 14 0 0 1 0 28M315 7a14 14 0 0 0 0 28M128 0q8 21 0 42M272 0q-8 21 0 42"/>
+        <circle cx="200" cy="21" r="17"/>
+      </svg>
+      <svg viewBox="356 0 42 42" style="width:84px;height:84px;top:-21px;left:auto;right:-19px;filter:drop-shadow(0 2px 1px #62280899)">
+        <path d="M395 10V32" stroke="white" stroke-width="3"/>
+        <path d="M389 21H395" stroke="#bb3513" stroke-width="5"/>
+        <circle cx="377" cy="21" r="14" fill="#57321d99" stroke="#972910" stroke-width="4"/>
+        <path d="M377 8l13 13-13 13-13-13ZM368 12h18v18h-18ZM365 16l24 10M365 26l24-10M372 9l10 24M382 9l-10 24" fill="none" stroke="#fff" stroke-width="1.1"/>
+        <circle cx="377" cy="21" r="14" fill="none" stroke="#fa491d" stroke-width="3"/>
+        <path d="M364 18a14 14 0 0 1 25-4" stroke="#ffac7d" fill="none"/>
+      </svg>
+      <div id="roller"><img src="./assets/ball-real.webp" alt=""></div>
+    </div>
+    Loading
+  </div>
+  <script>
+    // Track preloads even while the game module itself is still downloading.
+    const loader = document.querySelector('#loading');
+    if (location.hostname === '127.0.0.1' && location.search === '?loading=1') {
+      loader.style.setProperty('--roll','4s');
+    } else {
+      const pending = new Set([...document.querySelectorAll('link[rel=preload],link[rel=modulepreload]')].map(link => link.href));
+      const count = pending.size;
+      const observer = new PerformanceObserver(list => {
+        for (const entry of list.getEntries()) {
+          if (!pending.delete(entry.name)) continue;
+          const progress = .83 * (1 - pending.size/count);
+          loader.style.setProperty('--loaded',progress);
+          loader.setAttribute('aria-valuenow',Math.round(progress*100));
+        }
+        if (!pending.size || !loader.isConnected) observer.disconnect();
+      });
+      observer.observe({type:'resource',buffered:true});
+    }
+  </script>
+  <div id="lesson" hidden>
+    <svg id="direction" viewBox="0 0 28 34" aria-hidden="true"><path fill="white" d="M10 1h8v17h9L14 33 1 18h9z"/></svg>
+    <div id="guide" role="status"><span></span><div id="strength"><i></i></div></div>
+  </div>
+  <div id="lookHint" role="status" hidden>在空白处上下左右滑动，调整视角</div>
+  <button id="shoot" disabled>球场加载中…</button>
+  <div id="pad" role="group" aria-label="拖动摇杆移动"><span></span></div>
+  <template id="shotIcon">
+    <svg viewBox="0 0 80 80" aria-hidden="true">
+      <radialGradient id="leather" cx="32%" cy="20%" r="86%"><stop stop-color="#ffb069"/><stop offset=".63" stop-color="#ee7337"/><stop offset="1" stop-color="#be461e"/></radialGradient>
+      <circle cx="40" cy="40" r="37" fill="url(#leather)" stroke="#ffe3bd" stroke-width="1.6"/>
+      <g transform="rotate(-24 40 40)" fill="none" stroke="#40231b" stroke-width="3.2">
+        <path d="M40 4V76M4 40H76M16 13Q43 40 16 67M64 13Q37 40 64 67"/>
+      </g>
+    </svg>
+  </template>
+  <header hidden>
+    <button id="menu" aria-label="球场菜单" aria-expanded="false"><svg width="22" height="6" viewBox="0 0 22 6" fill="currentColor" aria-hidden="true"><circle cx="3" cy="3" r="2"/><circle cx="11" cy="3" r="2"/><circle cx="19" cy="3" r="2"/></svg></button>
+    <button id="reset">回到起点</button>
+    <div id="panel" aria-live="polite"><canvas id="points" role="img" width="432" height="168"></canvas><span id="score"></span>
+      <div id="distance-bars">
+        <span id="longest" class="distance-bar" role="meter" aria-label="最远得分距离" aria-valuemin="0"></span>
+        <span id="best-combo" class="distance-bar" role="meter" aria-label="最高连击" aria-valuemin="0">最高连击 <b>0</b></span>
+        <div id="recent-distances" role="group" aria-label="最近投篮距离"></div>
+      </div>
+      <div id="panel-actions" role="group" aria-label="成绩操作">
+        <button id="clear" title="清零本地成绩">清零</button>
+        <button id="share" title="分享球场截图和成绩">分享</button>
+      </div>
+    </div>
+    <button id="skin" title="投中 10 个三分球解锁云端天台"><svg aria-hidden="true" width="13" height="15" viewBox="0 0 14 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3.5 7V5a3.5 3.5 0 0 1 7 0v2"/><rect x="1.5" y="7" width="11" height="8" rx="2"/></svg>云端天台</button>
+    <button id="venue"><span>为球场命名</span></button>
+    <button id="rename"><span>为球命名</span></button>
+  </header>
+  <dialog aria-label="本局战报" closedby="any">
+    <button id="closeReport" aria-label="关闭战报">✕</button>
+    <canvas id="poster" width="1000" height="1216" role="img"></canvas>
+    <section><button id="send">分享战报<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M4 12v9h16v-9"/></svg></button>
+    <button id="savePoster">保存海报<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></button></section>
+    <div id="notice" role="status"></div><textarea id="manual" aria-label="分享文案" hidden readonly></textarea>
+  </dialog>
+  <details id="tuning" hidden open>
+    <summary>打板调校 <small>本地练习</small></summary>
+    <section><button id="stock">原版</button><button id="soft">推荐</button></section>
+    <label>篮板反弹<b></b><input name="bounce" type="range" min=".35" max=".9" step=".01"></label>
+    <label>后旋速度<b></b><input name="spin" type="range" min="0" max="40" step="1"></label>
+    <label>表面摩擦<b></b><input name="friction" type="range" min="0" max=".5" step=".01"></label>
+    <footer>松手时采用当前参数，自动保存到本机。<br>练习成绩单独记录。点击标题收起。</footer>
+  </details>
+  <output aria-live="polite"></output>
+  <script defer src="stats.js?v=35"></script>
+  <aside id="roof-unlock" aria-labelledby="roof-unlock-title" hidden>
+    <section>
+      <p role="status">新球场已解锁</p>
+      <h2 id="roof-unlock-title">云端天台</h2>
+      <small>10 个三分达成 · 下一站，2077</small>
+      <button id="roof-enter" disabled>等篮球落地…</button>
+      <button id="roof-later">继续投篮</button>
+    </section>
+  </aside>
+  <script type="module" src="court.js?v=67"></script>
+</body>
+</html>

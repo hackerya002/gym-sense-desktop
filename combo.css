@@ -1,0 +1,375 @@
+.combo-skew {
+  transform: skewX(-8deg);
+}
+.combo-num {
+  font-size: clamp(96px, 13vw, 176px);
+  font-style: italic;
+  letter-spacing: -0.07em;
+  line-height: 0.8;
+  padding-right: 0.12em;
+  -webkit-text-stroke: 2px #141611;
+  paint-order: stroke fill;
+  font-variant-numeric: tabular-nums;
+}
+.combo-shadow {
+  color: #141611;
+  transform: translate(5px, 5px);
+}
+.combo-punch {
+  transform-origin: 20% 80%;
+  animation: combo-punch 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+.combo-hot {
+  background: linear-gradient(100deg, #fff6a8 0%, #ffcf3f 30%, #ff5b29 60%, #caff3d 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  animation:
+    combo-punch 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) both,
+    hue-flow 1.4s linear infinite;
+}
+.combo-echo {
+  transform-origin: 20% 60%;
+  animation: combo-echo 0.55s ease-out both;
+}
+.combo-enter {
+  animation: combo-enter 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+.combo-drain {
+  transform-origin: left;
+  animation: combo-drain linear both;
+}
+.fx-pop {
+  animation: fx-pop 0.4s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+.text-outline {
+  color: #f4f2e9;
+  text-shadow:
+    1px 1px 0 #141611,
+    -1px 1px 0 #141611,
+    1px -1px 0 #141611,
+    -1px -1px 0 #141611,
+    2px 2px 0 #141611;
+}
+
+.fx-callout {
+  animation: callout 1.15s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+.callout-value {
+  font-size: clamp(18px, 2.2vw, 26px);
+  box-shadow: 4px 4px 0 #141611;
+}
+.sticker-slap {
+  animation: sticker-slap 0.42s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+.fx-flash {
+  mix-blend-mode: screen;
+  animation: flash 0.45s ease-out both;
+}
+
+.banner-band,
+.banner-shadow {
+  animation: band 1.6s cubic-bezier(0.7, 0, 0.2, 1) both;
+}
+.banner-shadow {
+  animation-delay: 0.05s;
+}
+.banner-text {
+  animation: band-text 1.6s linear both;
+}
+.banner-lines {
+  background: repeating-linear-gradient(90deg, transparent 0 46px, #14161126 46px 50px);
+  animation: lines 0.4s linear infinite;
+}
+.miss-callout {
+  animation: miss 1.2s cubic-bezier(0.3, 0.7, 0.4, 1) both;
+}
+.miss-big,
+.miss-small {
+  display: inline-block;
+  font-family: 'Noto Sans SC', sans-serif;
+  font-weight: 700;
+  line-height: 1;
+  -webkit-text-stroke: 2px #141611;
+  paint-order: stroke fill;
+  text-shadow: 3px 3px 0 #141611;
+}
+.miss-big {
+  font-size: clamp(56px, 8vw, 96px);
+  transform: rotate(-14deg);
+}
+.miss-small {
+  margin-left: -0.08em;
+  font-size: clamp(26px, 3.6vw, 42px);
+  transform: translateY(0.3em) rotate(18deg);
+  animation: miss-wobble 0.3s ease-in-out 0.15s 3 alternate both;
+}
+
+.break-out {
+  animation: break-out 1.5s both;
+}
+.fx-stamp {
+  animation: stamp 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+.shard-a {
+  animation: shard-a 1.3s cubic-bezier(0.5, 0, 0.8, 0.6) both;
+}
+.shard-b {
+  animation: shard-b 1.3s cubic-bezier(0.5, 0, 0.8, 0.6) both;
+}
+.crack {
+  stroke-dasharray: 140;
+  animation: crack 1.3s both;
+}
+
+.fire-vignette {
+  background:
+    radial-gradient(120% 70% at 50% 120%, color-mix(in srgb, var(--fire) 60%, transparent), transparent 62%),
+    radial-gradient(55% 70% at 100% 45%, color-mix(in srgb, var(--fire) 32%, transparent), transparent 70%);
+  mix-blend-mode: screen;
+  animation: fire-pulse 1.1s ease-in-out infinite alternate;
+}
+.fire-glow {
+  position: absolute;
+  inset: -20% -15% -10% -10%;
+  background: radial-gradient(closest-side, var(--fire), transparent);
+  filter: blur(18px);
+  mix-blend-mode: screen;
+  animation: flicker 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes combo-punch {
+  0% { transform: scale(1.7) rotate(-5deg); filter: brightness(2.2); }
+  40% { transform: scale(0.94) rotate(1deg); filter: brightness(1.2); }
+  70% { transform: scale(1.04); }
+  100% { transform: none; filter: none; }
+}
+@keyframes combo-echo {
+  0% { opacity: 0.9; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.7) translateX(10%); }
+}
+@keyframes combo-enter {
+  0% { opacity: 0; transform: translateX(90px); }
+  55% { opacity: 1; transform: translateX(-10px); }
+  100% { transform: none; }
+}
+@keyframes combo-drain {
+  0% { transform: scaleX(1); background: #caff3d; }
+  68% { background: #caff3d; }
+  82% { background: #ff5b29; }
+  100% { transform: scaleX(0); background: #ff5b29; }
+}
+@keyframes fx-pop {
+  0% { transform: scale(0.4) rotate(-10deg); }
+  60% { transform: scale(1.25) rotate(3deg); }
+  100% { transform: none; }
+}
+@keyframes hue-flow {
+  to { background-position: 220% 0; }
+}
+@keyframes callout {
+  0% { opacity: 0; transform: scale(.5); }
+  16% { opacity: 1; transform: scale(1.08); }
+  28% { transform: none; }
+  70% { opacity: 1; transform: translateY(-6px); }
+  100% { opacity: 0; transform: translateY(-20px) scale(.9); }
+}
+@keyframes sticker-slap {
+  0% { transform: scale(1.12) rotate(-12deg); filter: brightness(1.4); }
+  55% { transform: scale(0.94, 1.04) rotate(-2deg); filter: none; }
+  100% { transform: scale(1) rotate(-4deg); }
+}
+@keyframes flash {
+  0% { opacity: 0.6; }
+  100% { opacity: 0; }
+}
+@keyframes band {
+  0% { transform: translateX(-105%); }
+  16%, 80% { transform: translateX(0); }
+  100% { transform: translateX(105%); }
+}
+@keyframes band-text {
+  0% { transform: translateX(-8%); }
+  100% { transform: translateX(8%); }
+}
+@keyframes lines {
+  to { background-position: 50px 0; }
+}
+@keyframes miss {
+  0% { opacity: 0; transform: scale(1.12); }
+  18% { opacity: 1; transform: scale(.95); }
+  30% { transform: translateY(0) scale(1); }
+  75% { opacity: 1; transform: translateY(-6px); }
+  100% { opacity: 0; transform: translateY(-20px) rotate(-4deg); }
+}
+@keyframes miss-wobble {
+  from { transform: translateY(0.3em) rotate(18deg); }
+  to { transform: translateY(0.2em) rotate(-6deg); }
+}
+@keyframes break-out {
+  0%, 70% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes stamp {
+  0% { opacity: 0; transform: scale(1.8) rotate(-6deg); }
+  60% { opacity: 1; transform: scale(0.95); }
+  100% { transform: none; }
+}
+@keyframes shard-a {
+  0%, 18% { transform: none; }
+  100% { transform: translate(-30px, -40px) rotate(-14deg); opacity: 0; }
+}
+@keyframes shard-b {
+  0%, 18% { transform: none; }
+  100% { transform: translate(40px, 110px) rotate(16deg); opacity: 0; }
+}
+@keyframes crack {
+  0% { stroke-dashoffset: 140; opacity: 1; }
+  15% { stroke-dashoffset: 0; opacity: 1; }
+  35%, 100% { opacity: 0; }
+}
+@keyframes fire-pulse {
+  from { opacity: 0.55; }
+  to { opacity: 1; }
+}
+@keyframes flicker {
+  0% { opacity: 0.6; transform: scale(0.95, 0.9); }
+  100% { opacity: 1; transform: scale(1.05, 1.12); }
+}
+
+#combo-fx {
+  --combo-ink: #141611;
+  --combo-paper: #f4f2e9;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  color: var(--combo-paper);
+  font-family: "Space Grotesk", var(--ui-font);
+}
+.combo-world, .fire-vignette, .fx-flash, .combo-particles, .combo-banner {
+  position: absolute;
+  inset: 0;
+}
+.combo-particles {
+  width: 100%;
+  height: 100%;
+}
+.combo-hud {
+  position: absolute;
+  top: max(85px, 23%);
+  right: max(18px, 6vw);
+  width: clamp(190px, 26vw, 330px);
+}
+.mobile .combo-hud {
+  top: clamp(64px, 16%, 104px);
+  right: var(--edge);
+  width: clamp(155px, 32vw, 210px);
+}
+.combo-card::before, .combo-card::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+}
+.combo-card::before {
+  top: -10px;
+  left: -10px;
+  border-top: 2px solid;
+  border-left: 2px solid;
+}
+.combo-card::after {
+  right: -10px;
+  bottom: -10px;
+  border-right: 2px solid;
+  border-bottom: 2px solid;
+}
+.combo-label {
+  display: inline-flex;
+  box-shadow: 4px 4px var(--combo-ink);
+  white-space: nowrap;
+  font: bold 12px/1.3 ui-monospace, monospace;
+}
+.combo-label > * { padding: 4px 9px }
+.combo-label b { background: var(--combo-ink); color: #caff3d; letter-spacing: .14em }
+.combo-label span { background: var(--combo-paper); color: var(--combo-ink) }
+.break-out .combo-label b { background: #ff5b29; color: var(--combo-ink); letter-spacing: .06em }
+.break-out .combo-label span { background: var(--combo-ink); color: var(--combo-paper) }
+.combo-counter { position: relative; margin-top: 8px }
+.combo-counter .combo-num { display: block }
+.combo-shadow, .combo-echo, .shard-a, .shard-b, .combo-crack {
+  position: absolute;
+  inset: 0;
+}
+.combo-punch { position: relative; color: var(--fire) }
+.combo-echo { color: transparent; -webkit-text-stroke: 2px var(--fire) }
+.combo-spacer { visibility: hidden }
+.shard-a, .shard-b { color: #a9ada1 }
+.shard-a { clip-path: polygon(0 0, 100% 0, 100% 38%, 62% 52%, 30% 44%, 0 60%) }
+.shard-b { clip-path: polygon(0 60%, 30% 44%, 62% 52%, 100% 38%, 100% 100%, 0 100%) }
+.combo-crack { width: 100%; height: 100%; overflow: visible }
+.combo-tier, .combo-keep { margin-top: 12px; font-size: 12px; font-weight: bold }
+.combo-tier {
+  display: inline-block;
+  padding: 3px 7px;
+  border: 2px solid var(--combo-ink);
+  box-shadow: 4px 4px var(--combo-ink);
+  background: var(--fire);
+  color: var(--combo-ink);
+}
+.combo-time { margin-top: 12px; height: 9px; border: 2px solid var(--combo-ink); background: #141611b3 }
+.combo-drain { height: 100%; background: #caff3d }
+.combo-milestones {
+  margin-top: 6px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  font-size: 12px;
+}
+.combo-milestones span { display: flex; align-items: center; gap: 3px }
+.combo-milestones i { flex: 1; height: 4px; border: 1px solid var(--combo-ink); background: #f4f2e94d }
+.fx-callout, .combo-miss { position: absolute; white-space: nowrap }
+.combo-miss { color: #e9e5d8 }
+.sticker-slap { position: relative }
+.sticker-slap img {
+  display: block;
+  width: clamp(108px, 16vw, 200px);
+  height: auto;
+  filter: drop-shadow(3px 4px 0 #14161199);
+}
+.callout-value {
+  position: absolute;
+  right: 4%;
+  bottom: -14%;
+  padding: 0 8px;
+  border: 2px solid var(--combo-ink);
+  transform: rotate(8deg);
+  background: var(--fire);
+  color: var(--combo-ink);
+}
+.combo-num, .combo-milestones, .callout-value {
+  font-family: Modeng, var(--ui-font);
+  font-weight: 400;
+}
+.combo-banner { display: grid; place-items: center; overflow: hidden }
+.combo-banner-wrap { position: relative; width: 140vw; transform: rotate(-7deg) }
+.banner-shadow, .banner-lines { position: absolute; inset: 0 }
+.banner-shadow { background: var(--combo-ink); translate: 12px 12px }
+.banner-band {
+  position: relative;
+  overflow: hidden;
+  border-block: 4px solid var(--combo-ink);
+  padding: 12px 0;
+  background: var(--fire);
+  color: var(--combo-ink);
+}
+.banner-text { position: relative; display: flex; align-items: baseline; justify-content: center; gap: 3vw; white-space: nowrap }
+.banner-text strong { font: italic 700 clamp(32px, 9vw, 150px)/.9 "Space Grotesk", var(--ui-font); letter-spacing: -.06em }
+.banner-text b { font-size: clamp(15px, 3vw, 39px) }
+.combo-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+
+@media (prefers-reduced-motion: reduce) {
+  #combo-fx * { animation: none !important }
+  .combo-echo, .fx-flash, .fire-glow, .fire-vignette, .crack { display: none }
+}
